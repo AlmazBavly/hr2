@@ -1,0 +1,29 @@
+{
+  "name": "talentmatch-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TalentMatch HR Platform - Monorepo",
+  "scripts": {
+    "dev": "npm run dev --workspaces",
+    "dev:api": "cd hr-api && npm run start:dev",
+    "dev:app": "cd hr-app && npm run dev",
+    "dev:all": "concurrently \"npm run dev:api\" \"npm run dev:app\"",
+    "build": "npm run build --workspaces",
+    "build:api": "cd hr-api && npm run build",
+    "build:app": "cd hr-app && npm run build",
+    "install:all": "npm install && cd hr-api && npm install && cd ../hr-app && npm install",
+    "migrate:dev": "cd hr-api && npx prisma migrate dev",
+    "migrate:deploy": "cd hr-api && npx prisma migrate deploy",
+    "prisma:generate": "cd hr-api && npx prisma generate",
+    "lint": "npm run lint --workspaces",
+    "test": "npm run test --workspaces"
+  },
+  "workspaces": [
+    "hr-api",
+    "hr-app"
+  ],
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
+
