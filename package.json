@@ -1,0 +1,33 @@
+{
+  "name": "talentmatch-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TalentMatch HR Platform - Monorepo",
+  "scripts": {
+    "dev": "npm run dev --workspaces",
+    "dev:api": "cd hr-api && npm run start:dev",
+    "dev:app": "cd hr-app && npm run dev -- --port 3000",
+    "dev:all": "concurrently \"npm run dev:api\" \"npm run dev:app\"",
+    "build": "npm run build --workspaces",
+    "build:api": "cd hr-api && npm run build",
+    "build:app": "cd hr-app && npm run build",
+    "install:all": "npm install && cd hr-api && npm install && cd ../hr-app && npm install",
+    "migrate:dev": "cd hr-api && npx prisma migrate dev",
+    "migrate:deploy": "cd hr-api && npx prisma migrate deploy",
+    "prisma:generate": "cd hr-api && npx prisma generate",
+    "lint": "npm run lint --workspaces",
+    "test": "npm run test --workspaces --if-present",
+    "dev:local": "node scripts/preview-local.mjs",
+    "verify": "npm run lint && npm run test && npm run build:api && npm exec -w hr-app -- next build --webpack",
+    "export:source": "sh scripts/export-source.sh",
+    "test:browser": "playwright test"
+  },
+  "workspaces": [
+    "hr-api",
+    "hr-app"
+  ],
+  "devDependencies": {
+    "@playwright/test": "1.57.0",
+    "concurrently": "^8.2.2"
+  }
+}

@@ -1,0 +1,19 @@
+.hero {
+  background: var(--landing-cream);
+}
+
+.preview {
+  overflow: hidden;
+  border: 1px solid var(--landing-line);
+  border-radius: 1rem;
+  background: var(--landing-paper);
+}
+
+.result {
+  background: var(--landing-deep-green);
+  color: var(--landing-paper);
+}
+
+.resultLabel {
+  color: var(--talentmatch-lilac);
+}

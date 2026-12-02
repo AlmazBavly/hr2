@@ -1,0 +1,46 @@
+/* Файл со стилями высокого приоритета для принудительного изменения цветов текста */
+
+body, body * {
+  color: hsl(216 28% 16%);
+}
+
+.text-foreground {
+  color: hsl(216 28% 16%) !important;
+}
+
+.text-muted-foreground {
+  color: hsl(216 15% 48%) !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: hsl(216 28% 16%) !important;
+}
+
+/* Исключения для элементов на темных фонах */
+.bg-gradient-hero *, 
+.bg-gradient-primary *, 
+.bg-primary *,
+.bg-accent * {
+  color: white !important;
+}
+
+/* Восстановление цветов для цветных текстов */
+.text-primary {
+  color: hsl(217 91% 35%) !important;
+}
+
+.text-accent {
+  color: hsl(14 90% 58%) !important;
+}
+
+.text-success {
+  color: hsl(142 76% 36%) !important;
+}
+
+.text-warning {
+  color: hsl(40 90% 60%) !important;
+}
+
+.text-info {
+  color: hsl(200 85% 50%) !important;
+}

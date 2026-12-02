@@ -1,0 +1,136 @@
+.landing {
+  --landing-paper: #fffdf9;
+  --landing-cream: #f8f3ec;
+  --landing-band: #e8ddd0;
+  --landing-line: #c9bbab;
+  --landing-ink: #211b16;
+  --landing-muted: #65564b;
+  --landing-green: #185548;
+  --landing-deep-green: #204e43;
+  --landing-mint: hsl(var(--tm-mint));
+  background: var(--landing-paper);
+  color: var(--landing-ink);
+}
+
+.container {
+  width: min(100%, 80rem);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3.75vw, 3rem);
+}
+
+.section {
+  padding-block: clamp(3rem, 6vw, 6rem);
+  border-top: 1px solid var(--landing-line);
+}
+
+.heading {
+  max-width: 24ch;
+  font-size: clamp(1.875rem, 3.2vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.rows > * + * {
+  border-top: 1px solid var(--landing-line);
+}
+
+.cream {
+  background: var(--landing-band);
+}
+
+.panel {
+  border: 1px solid var(--landing-line);
+  border-radius: 1rem;
+  background: var(--landing-paper);
+}
+
+.muted {
+  color: var(--landing-muted);
+}
+
+.accent {
+  color: var(--landing-green);
+}
+
+.qualifies {
+  background: var(--landing-mint);
+  color: #20584a;
+}
+
+.primary,
+.secondary {
+  min-height: 2.75rem;
+  white-space: normal;
+  text-align: left;
+  border-radius: 0.5rem;
+  color: var(--landing-ink);
+  transition-property: background-color, border-color, color;
+}
+
+.primary {
+  background: var(--landing-green);
+  color: var(--landing-paper);
+}
+
+.primary:hover {
+  background: var(--landing-deep-green);
+}
+
+.secondary {
+  border-color: hsl(var(--tm-outline));
+  background: var(--landing-paper);
+}
+
+.secondary:hover {
+  background: hsl(var(--tm-warm-hover));
+  color: #272019;
+}
+
+.footer {
+  background: var(--landing-deep-green);
+  color: var(--landing-paper);
+}
+
+.footerBrand {
+  color: var(--talentmatch-lilac);
+}
+
+.footer a {
+  text-underline-offset: 0.25em;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+.footer a:focus-visible {
+  outline: 2px solid var(--talentmatch-lilac);
+  outline-offset: 3px;
+}
+
+.navLink {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  color: var(--landing-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-underline-offset: 0.25em;
+}
+
+.navLink:hover {
+  color: var(--landing-ink);
+  text-decoration: underline;
+}
+
+.landing :is(a, button):focus-visible {
+  outline: 2px solid var(--landing-green);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+.landing .footer a:focus-visible {
+  outline-color: var(--talentmatch-lilac);
+}
