@@ -22,6 +22,38 @@ function loadLocalConfig() {
   return config;
 }
 
+const npmCli = process.env.npm_execpath;
+if (!npmCli) {
+  console.error('Use npm run dev:demo or npm run dev:local from the project root.');
+  process.exit(1);
+}
+
+const frontendArgs = ['run', 'dev', '-w', 'hr-app', '--', '--webpack', '--hostname', '127.0.0.1', '--port', '3000'];
+
+function run(command, args, env = process.env) {
+  const result = spawnSync(command, args, { env, stdio: 'inherit' });
+  if (result.error) {
+    console.error(result.error.message);
+    process.exit(1);
+  }
+  if (result.status !== 0) process.exit(result.status ?? 1);
+}
+
+function runNpm(args, env) {
+  run(process.execPath, [npmCli, ...args], env);
+}
+
+if (process.argv.includes('--demo-only')) {
+  runNpm([...frontendArgs, ...process.argv.slice(2).filter((arg) => arg !== '--demo-only')], {
+    ...process.env,
+    NEXT_PUBLIC_ENABLE_DEMO: 'true',
+    NEXT_PUBLIC_PERSISTENT_DEMO: 'false',
+  });
+  process.exit(0);
+}
+
+run('docker', ['compose', 'up', '-d', '--wait', 'postgres']);
+
 const config = loadLocalConfig();
 const demoEnabled = process.env.NEXT_PUBLIC_ENABLE_DEMO ?? 'true';
 const env = {
@@ -39,18 +71,8 @@ const env = {
   PORT: '4000',
 };
 
-function run(command, args) {
-  const result = spawnSync(command, args, { env, stdio: 'inherit' });
-  if (result.error) {
-    console.error(result.error.message);
-    process.exit(1);
-  }
-  if (result.status !== 0) process.exit(result.status ?? 1);
-}
-
-run('docker', ['compose', 'up', '-d', '--wait', 'postgres']);
-run('npm', ['run', 'prisma:generate']);
-run('npm', ['run', 'migrate:deploy']);
+runNpm(['run', 'prisma:generate'], env);
+runNpm(['run', 'migrate:deploy'], env);
 console.log('TalentMatch: http://localhost:3000');
-run('npm', ['exec', '--', 'concurrently', '--kill-others-on-fail',
-  'npm run dev:api', 'npm run dev -w hr-app -- --hostname 127.0.0.1 --port 3000']);
+runNpm(['exec', '--', 'concurrently', '--kill-others-on-fail',
+  'npm run dev:api', `npm ${frontendArgs.join(' ')}`], env);

@@ -3,7 +3,6 @@
 import { useRef, useState } from 'react'
 import Link from 'next/link'
 import { Menu, X } from 'lucide-react'
-import { Button } from '@/components/ui/button'
 import styles from '@/components/home/Landing.module.css'
 
 const sectionLinks = [
@@ -11,11 +10,12 @@ const sectionLinks = [
   { href: '#features', label: 'Преимущества' },
 ]
 
-export function Header() {
+export function Header({ sectionPath = '' }: { sectionPath?: string } = {}) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const menuToggle = useRef<HTMLButtonElement>(null)
   const demoEnabled = process.env.NEXT_PUBLIC_ENABLE_DEMO === 'true'
-  const links = demoEnabled ? [...sectionLinks, { href: '/demo', label: 'Демо' }] : sectionLinks
+  const landingLinks = sectionLinks.map(({ href, label }) => ({ href: sectionPath + href, label }))
+  const links = demoEnabled ? [...landingLinks, { href: '/demo', label: 'Демо' }] : landingLinks
 
   return (
     <header
@@ -38,13 +38,6 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-4 lg:flex">
-          <Link href="/candidate/dashboard" className={styles.navLink}>Кандидату</Link>
-          <Button asChild size="sm" variant="outline" className={styles.secondary}>
-            <Link href="/employer/dashboard">Работодателю</Link>
-          </Button>
-        </div>
-
         <button
           ref={menuToggle}
           type="button"
@@ -65,8 +58,6 @@ export function Header() {
               {label}
             </Link>
           ))}
-          <Link href="/candidate/dashboard" className={styles.navLink} onClick={() => setMobileMenuOpen(false)}>Кандидату</Link>
-          <Link href="/employer/dashboard" className={styles.navLink} onClick={() => setMobileMenuOpen(false)}>Работодателю</Link>
         </nav>
       </div>
     </header>

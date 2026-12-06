@@ -21,6 +21,7 @@ rsync -a \
   --exclude='/skills-lock.json' --exclude='/img_01__2_.jpg' \
   --exclude='/AUTH_DISABLED_README.md' --exclude='/DEPLOYMENT.md' \
   --exclude='/hr-api/hr-api' --exclude='/hr-app/hr-api' \
+  --exclude='/hr-app/next-env.d.ts' --exclude='/hr-app/src/app/landing-preview' --exclude='/docs/landing-previews' \
   --exclude='.DS_Store' --include='.env.example' --exclude='.env*' --exclude='*.tsbuildinfo' \
   --exclude='*.tar.gz' --exclude='/playwright-report' --exclude='/test-results' \
   "$root/" "$staging/TalentMatch/"

@@ -21,7 +21,6 @@ export function Footer() {
               <h2 className="mb-1 font-semibold">{title}</h2>
               <ul className="text-sm text-white/85">
                 <li><Link className="inline-flex min-h-11 items-center" href={`/auth/${role}/register`}>Регистрация</Link></li>
-                <li><Link className="inline-flex min-h-11 items-center" href={`/auth/${role}/login`}>Вход</Link></li>
               </ul>
             </nav>
           ))}

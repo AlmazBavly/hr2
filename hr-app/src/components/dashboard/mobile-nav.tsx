@@ -42,6 +42,7 @@ export function MobileNav({ userType }: MobileNavProps) {
     { title: 'Мои резюме', href: '/candidate/resumes', icon: FileText },
     { title: 'Подходящие вакансии', href: '/candidate/matches', icon: Search },
     { title: 'Приглашения', href: '/candidate/invitations', icon: Bell },
+    { title: 'Просмотры резюме', href: '/candidate/views', icon: BarChart },
     { title: 'Мой профиль', href: '/candidate/profile', icon: User },
     { title: 'Настройки', href: '/candidate/settings', icon: Settings },
   ]

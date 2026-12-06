@@ -1,162 +1,184 @@
 'use client'
 
-import { matchingAPI } from '@/lib/api-client'
-import { isDemoMode } from '@/lib/test-auth'
-import { useToast } from '@/components/ui/use-toast'
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { DashboardLayout } from '@/components/dashboard/layout'
 import { DashboardPageHeader } from '@/components/dashboard/page-header'
+import { AnalyticsMetrics } from '@/components/dashboard/analytics'
+import { AnalyticsTrend, PeriodPicker, selectAnalyticsPeriod, type AnalyticsPeriod } from '@/components/dashboard/analytics-trend'
 import styles from '@/components/dashboard/Dashboard.module.css'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Skeleton } from '@/components/ui/skeleton'
-import { Badge } from '@/components/ui/badge'
-import { ExternalLink, Eye, Calendar, Building } from 'lucide-react'
-import Link from 'next/link'
+import { Button } from '@/components/ui/button'
+import { matchingAPI } from '@/lib/api-client'
+import { isDemoMode } from '@/lib/test-auth'
+import { useAuthStore } from '@/store/auth'
 
 interface View {
   id: string
   resumeId: string
   resumeTitle: string
-  viewedBy: string
   companyName: string
   viewedAt: string
   vacancyTitle?: string
 }
 
+const demoViews: View[] = [
+  {
+    id: '1',
+    resumeId: 'r1',
+    resumeTitle: 'Fullstack разработчик',
+    companyName: 'ТехноПрогресс',
+    viewedAt: '2023-11-15T10:30:00Z',
+    vacancyTitle: 'Senior Frontend Developer'
+  },
+  {
+    id: '2',
+    resumeId: 'r1',
+    resumeTitle: 'Fullstack разработчик',
+    companyName: 'Инновация Софт',
+    viewedAt: '2023-11-14T15:20:00Z',
+    vacancyTitle: 'React Developer'
+  },
+  {
+    id: '3',
+    resumeId: 'r1',
+    resumeTitle: 'Fullstack разработчик',
+    companyName: 'ЦифраТех',
+    viewedAt: '2023-11-13T09:15:00Z'
+  },
+  {
+    id: '4',
+    resumeId: 'r1',
+    resumeTitle: 'Fullstack разработчик',
+    companyName: 'ТехноПрогресс',
+    viewedAt: '2023-11-04T11:00:00Z',
+  },
+]
+
+
+const dateLabel = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'medium', timeStyle: 'short' })
+const demoDate = new Date(demoViews[0].viewedAt)
+
 export default function CandidateViewsPage() {
-  const { toast } = useToast()
+  const user = useAuthStore((state) => state.user)
+  const demo = !!user && isDemoMode()
   const [views, setViews] = useState<View[]>([])
-  const [isLoading, setIsLoading] = useState(true)
+  const [loading, setLoading] = useState(true)
+  const [failed, setFailed] = useState(false)
+  const [attempt, setAttempt] = useState(0)
+  const [period, setPeriod] = useState<AnalyticsPeriod>(7)
+  const [showAll, setShowAll] = useState(false)
 
   useEffect(() => {
-    fetchViews()
-  }, [])
+    if (user?.userType !== 'candidate' || demo) return
+    let active = true
+    matchingAPI.getCandidateResumeViews()
+      .then(({ data }) => {
+        if (!Array.isArray(data.data)) throw new Error('Invalid resume views')
+        if (active) setViews(data.data)
+      })
+      .catch(() => { if (active) setFailed(true) })
+      .finally(() => { if (active) setLoading(false) })
 
-  const fetchViews = async () => {
-    setIsLoading(true)
-    if (!isDemoMode()) {
-      try {
-        const { data } = await matchingAPI.getCandidateResumeViews()
-        setViews(data.data)
-      } catch {
-        toast({ title: 'Не удалось загрузить историю просмотров', variant: 'destructive' })
-      } finally {
-        setIsLoading(false)
-      }
-      return
-    }
-    setTimeout(() => {
-      setViews([
-        {
-          id: '1',
-          resumeId: 'r1',
-          resumeTitle: 'Fullstack разработчик',
-          viewedBy: 'employer-1',
-          companyName: 'ТехноПрогресс',
-          viewedAt: '2023-11-15T10:30:00Z',
-          vacancyTitle: 'Senior Frontend Developer'
-        },
-        {
-          id: '2',
-          resumeId: 'r1',
-          resumeTitle: 'Fullstack разработчик',
-          viewedBy: 'employer-2',
-          companyName: 'Инновация Софт',
-          viewedAt: '2023-11-14T15:20:00Z',
-          vacancyTitle: 'React Developer'
-        },
-        {
-          id: '3',
-          resumeId: 'r1',
-          resumeTitle: 'Fullstack разработчик',
-          viewedBy: 'employer-3',
-          companyName: 'ЦифраТех',
-          viewedAt: '2023-11-13T09:15:00Z'
-        }
-      ])
-      setIsLoading(false)
-    }, 1000)
-  }
+    return () => { active = false }
+  }, [attempt, demo, user?.id, user?.userType])
+
+  const allViews = demo ? demoViews : views
+  const { days, rows } = selectAnalyticsPeriod(allViews, ({ viewedAt }) => viewedAt, period, demo ? demoDate : new Date())
+  const history = showAll ? allViews : rows
 
   return (
     <DashboardLayout userType="candidate">
-      <div className="mx-auto max-w-6xl space-y-6">
+      <div className="mx-auto max-w-7xl space-y-6">
         <DashboardPageHeader>
-          <h1 className="text-3xl font-bold tracking-tight">Просмотры резюме</h1>
-          <p className="text-muted-foreground mt-1">
-            История просмотров ваших резюме работодателями
+          <h1 className="text-3xl font-semibold tracking-tight">Просмотры резюме</h1>
+          <p className="mt-1 text-muted-foreground">
+            {demo ? 'Демонстрационные данные' : 'Активность работодателей по вашим резюме'}
           </p>
         </DashboardPageHeader>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>История просмотров</CardTitle>
-            <CardDescription>
-              Работодатели, которые просмотрели ваши резюме
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            {isLoading ? (
-              <div className="space-y-4">
-                {[1, 2, 3].map((i) => (
-                  <Skeleton key={i} className="h-24 w-full" />
-                ))}
-              </div>
-            ) : views.length > 0 ? (
-              <div className="space-y-4">
-                {views.map((view) => (
-                  <div
-                    key={view.id}
-                    className={`${styles.listRow} p-4 transition-colors`}
-                  >
-                    <div className="flex justify-between items-start">
-                      <div className="flex-1">
-                        <div className="flex items-center gap-2 mb-2">
-                          <Building className="h-4 w-4 text-muted-foreground" />
-                          <h3 className="font-semibold">{view.companyName}</h3>
-                        </div>
-                        <p className="text-sm text-muted-foreground mb-2">
-                          Просмотрел резюме: <span className="font-medium">{view.resumeTitle}</span>
-                        </p>
-                        {view.vacancyTitle && (
-                          <p className="text-sm text-muted-foreground mb-2">
-                            В рамках вакансии: <span className="font-medium">{view.vacancyTitle}</span>
-                          </p>
-                        )}
-                        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                          <Calendar className="h-4 w-4" />
-                          {new Date(view.viewedAt).toLocaleDateString('ru-RU', {
-                            day: 'numeric',
-                            month: 'long',
-                            year: 'numeric',
-                            hour: '2-digit',
-                            minute: '2-digit'
-                          })}
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Badge variant="outline" className="flex items-center gap-1">
-                          <Eye className="h-3 w-3" />
-                          Просмотрено
-                        </Badge>
-                      </div>
-                    </div>
+        {!demo && loading && <p role="status" className={styles.emptyState}>Загрузка просмотров…</p>}
+        {!demo && failed && (
+          <div className={`${styles.emptyState} space-y-3`}>
+            <p role="alert">Не удалось загрузить историю просмотров</p>
+            <Button variant="outline" onClick={() => {
+              setFailed(false)
+              setLoading(true)
+              setAttempt((value) => value + 1)
+            }}>Повторить</Button>
+          </div>
+        )}
+        {(demo || (!loading && !failed)) && (
+          allViews.length === 0 ? (
+            <div className={`${styles.emptyState} space-y-1`}>
+              <h2 className="font-semibold">Нет просмотров</h2>
+              <p className="text-sm text-muted-foreground">Здесь появятся просмотры ваших резюме работодателями</p>
+            </div>
+          ) : (
+            <>
+              <div className={`${styles.panel} space-y-5 p-4 sm:p-6`}>
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div>
+                    <h2 className="text-xl font-semibold">Динамика просмотров</h2>
+                    <p className="mt-1 text-sm text-muted-foreground">Просмотры резюме по дням</p>
                   </div>
-                ))}
+                  <PeriodPicker value={period} onChange={(value) => {
+                    setPeriod(value)
+                    setShowAll(false)
+                  }} />
+                </div>
+                {rows.length > 0 ? (
+                  <AnalyticsTrend key={period} days={days} label="Просмотры резюме по дням" />
+                ) : (
+                  <p className="rounded-lg bg-muted p-4 text-sm text-muted-foreground" role="status">За выбранный период просмотров нет</p>
+                )}
               </div>
-            ) : (
-              <div className={`${styles.emptyState} flex min-h-52 flex-col items-center justify-center text-center`}>
-                <ExternalLink className="h-10 w-10 text-muted-foreground mb-4" />
-                <h3 className="font-medium mb-1">Нет просмотров</h3>
-                <p className="text-sm text-muted-foreground">
-                  Ваши резюме еще не просматривались работодателями
-                </p>
+              <AnalyticsMetrics items={[
+                { label: 'Просмотры за период', value: rows.length },
+                { label: 'Компании', value: new Set(rows.map(({ companyName }) => companyName).filter(Boolean)).size },
+                { label: 'Просмотренные резюме', value: new Set(rows.map(({ resumeId }) => resumeId)).size },
+              ]} />
+              <div className={styles.panel}>
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border p-4 sm:px-5">
+                  <h2 id="view-history" className="text-lg font-semibold">История просмотров</h2>
+                  {rows.length < allViews.length && (
+                    <Button type="button" variant="outline" aria-pressed={showAll} onClick={() => setShowAll((value) => !value)}>
+                      Вся история
+                    </Button>
+                  )}
+                </div>
+                {history.length === 0 ? (
+                  <p className="p-4 text-sm text-muted-foreground sm:px-5">За выбранный период записей нет</p>
+                ) : (
+                  <div role="region" aria-labelledby="view-history" tabIndex={0} className="overflow-x-auto rounded-b-xl focus-visible:outline-2 focus-visible:outline-primary">
+                    <table className="w-full min-w-[36rem] text-left text-sm">
+                      <thead className="bg-muted text-muted-foreground">
+                        <tr>
+                          {['Компания', 'Резюме', 'Вакансия', 'Дата просмотра'].map((label) => (
+                            <th key={label} scope="col" className="p-3 font-medium sm:px-5">{label}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {history.map(({ id, companyName, resumeTitle, vacancyTitle, viewedAt }) => {
+                          const date = new Date(viewedAt)
+                          return (
+                            <tr key={id} className="border-t border-border">
+                              <th scope="row" className="break-words p-3 font-medium sm:px-5">{companyName || '—'}</th>
+                              <td className="break-words p-3 sm:px-5">{resumeTitle}</td>
+                              <td className="break-words p-3 sm:px-5">{vacancyTitle || '—'}</td>
+                              <td className="whitespace-nowrap p-3 tabular-nums sm:px-5">
+                                {Number.isFinite(date.getTime()) ? <time dateTime={viewedAt}>{dateLabel.format(date)}</time> : '—'}
+                              </td>
+                            </tr>
+                          )
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
               </div>
-            )}
-          </CardContent>
-        </Card>
+            </>
+          )
+        )}
       </div>
     </DashboardLayout>
   )
 }
-

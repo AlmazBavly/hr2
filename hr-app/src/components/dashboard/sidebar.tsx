@@ -51,6 +51,11 @@ export function Sidebar({ userType }: SidebarProps) {
       icon: Bell,
 
     },
+    {
+      title: 'Просмотры резюме',
+      href: '/candidate/views',
+      icon: BarChart,
+    },
     // ACCOUNT
     {
       title: 'Мой профиль',

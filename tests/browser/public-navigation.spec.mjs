@@ -9,10 +9,11 @@ test('public links jump to sections and protected dashboards redirect to the rig
   await header.getByRole('link', { name: 'Преимущества', exact: true }).click();
   await expect(page).toHaveURL(/#features$/);
   await expect(page.locator('#features')).toBeVisible();
-  await header.getByRole('link', { name: 'Кандидату', exact: true }).click();
+  await page.getByRole('link', { name: 'Войти как кандидат', exact: true }).click();
   await expect(page).toHaveURL('/auth/candidate/login');
 
-  await page.goto('/employer/dashboard');
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Начать подбор сотрудников', exact: false }).click();
   await expect(page).toHaveURL('/auth/employer/login');
 });
 

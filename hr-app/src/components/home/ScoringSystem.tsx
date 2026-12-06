@@ -1,6 +1,6 @@
 import styles from './Landing.module.css'
 
-const levels = [
+export const scoringLevels = [
   { score: 1, label: 'Не соответствует' },
   { score: 2, label: 'Соответствует частично' },
   { score: 3, label: 'Соответствует' },
@@ -21,7 +21,7 @@ export function ScoringSystem() {
         </div>
         <div className={styles.panel}>
           <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-t-2xl bg-[var(--landing-line)] sm:grid-cols-4">
-            {levels.map(({ score, label }) => (
+            {scoringLevels.map(({ score, label }) => (
               <div key={score} className={`${score >= 3 ? styles.qualifies : 'bg-[var(--landing-paper)]'} p-4`}>
                 <dt className="text-2xl font-semibold tabular-nums">{score}</dt>
                 <dd className="mt-1 text-sm leading-snug">{label}</dd>

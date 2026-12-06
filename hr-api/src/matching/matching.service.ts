@@ -2,6 +2,7 @@ import { Prisma } from '@prisma/client';
 import { Injectable, NotFoundException, ForbiddenException, BadRequestException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateInvitationDto, UpdateInvitationStatusDto } from './dto';
+import { createSkillMatcher } from './skill-names';
 
 @Injectable()
 export class MatchingService {
@@ -826,6 +827,7 @@ export class MatchingService {
    * 5. Обязательные требования (isRequired=true) с оценкой 1 автоматически снижают итоговую оценку до 1
    */
   private calculateMatchScore(resume: any, vacancy: any) {
+    const matchSkill = createSkillMatcher(resume.skills);
     // Шаг 1: Инициализация структур для хранения оценок
     const criteriaScores = []; // Массив детальных оценок по каждому критерию
     let totalScore = 0; // Сумма взвешенных оценок
@@ -844,8 +846,9 @@ export class MatchingService {
       // 2.3. Оценка в зависимости от категории требования
       if (requirement.category === 'hardSkill' || requirement.category === 'softSkill') {
         // Оценка навыков (hard skills и soft skills)
-        criteriaScore = this.evaluateSkillCriterion(resume, requirement);
-        comment = this.getSkillComment(resume, requirement, criteriaScore);
+        const result = this.evaluateSkillCriterion(matchSkill(requirement.name), requirement);
+        criteriaScore = result.score;
+        comment = result.comment;
       } else if (requirement.category === 'experience') {
         // Оценка опыта работы
         criteriaScore = this.evaluateExperienceCriterion(resume, requirement);
@@ -898,52 +901,24 @@ export class MatchingService {
     };
   }
 
-  /**
-   * Оценка навыка (hard skill или soft skill)
-   * Возвращает оценку от 1 до 4
-   */
-  private evaluateSkillCriterion(resume: any, requirement: any): number {
-    // Поиск соответствующего навыка в резюме
-    const skill = resume.skills.find(
-      (s: any) => s.name.toLowerCase() === requirement.name.toLowerCase(),
-    );
+  private evaluateSkillCriterion(
+    skill: { name: string; level: number } | undefined,
+    requirement: { name: string; minimumLevel: number },
+  ) {
+    if (!skill) return { score: 1, comment: 'Навык не найден в документах кандидата' };
 
-    if (!skill) {
-      return 1; // Навык не найден
+    const { level } = skill;
+    const { minimumLevel } = requirement;
+    const source = skill.name.trim().toLowerCase() === requirement.name.trim().toLowerCase()
+      ? ''
+      : `В резюме: «${skill.name.trim()}». `;
+    if (level < minimumLevel) {
+      return { score: 2, comment: `${source}Уровень ниже требуемого: ${level} из требуемых ${minimumLevel}` };
     }
-
-    // Сравнение уровня навыка с требуемым минимальным уровнем
-    if (skill.level < requirement.minimumLevel) {
-      return 2; // Частично соответствует (ниже требуемого)
-    } else if (skill.level === requirement.minimumLevel) {
-      return 3; // Полностью соответствует
-    } else {
-      return 4; // Превосходит требования
+    if (level === minimumLevel) {
+      return { score: 3, comment: `${source}Уровень навыка соответствует требованиям: ${level}` };
     }
-  }
-
-  /**
-   * Комментарий к оценке навыка
-   */
-  private getSkillComment(resume: any, requirement: any, score: number): string {
-    const skill = resume.skills.find(
-      (s: any) => s.name.toLowerCase() === requirement.name.toLowerCase(),
-    );
-
-    if (!skill) {
-      return 'Навык не найден в документах кандидата';
-    }
-
-    switch (score) {
-      case 2:
-        return `Уровень навыка ниже требуемого. Требуется: ${requirement.minimumLevel}, у кандидата: ${skill.level}`;
-      case 3:
-        return `Уровень навыка соответствует требованиям: ${skill.level}`;
-      case 4:
-        return `Уровень навыка превышает требования. Требуется: ${requirement.minimumLevel}, у кандидата: ${skill.level}`;
-      default:
-        return 'Навык не найден';
-    }
+    return { score: 4, comment: `${source}Уровень навыка превышает требования: ${level} при требуемом ${minimumLevel}` };
   }
 
   /**

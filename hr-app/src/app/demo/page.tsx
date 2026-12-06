@@ -2,7 +2,6 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
 import { ArrowLeft, Briefcase, Users } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -17,7 +16,6 @@ const roles = [
 ] as const
 
 export default function DemoLoginPage() {
-  const router = useRouter()
   const [pending, setPending] = useState(false)
   const [failed, setFailed] = useState(false)
 
@@ -26,10 +24,9 @@ export default function DemoLoginPage() {
     setPending(true)
     try {
       if (!await signInToDemo(role)) throw new Error('Demo sign-in failed')
-      router.push(`/${role}/dashboard`)
+      window.location.assign(`/${role}/dashboard`)
     } catch {
       setFailed(true)
-    } finally {
       setPending(false)
     }
   }
@@ -64,7 +61,9 @@ export default function DemoLoginPage() {
               <Button asChild variant="outline"><Link href="/auth/employer/login">Работодатель</Link></Button>
             </div>
           )}
-          {failed && <p role="alert" className="text-sm text-destructive">Не удалось войти. Проверьте запуск API и PostgreSQL.</p>}
+          {failed && <p role="alert" className="text-sm text-destructive">{persistent
+            ? 'Не удалось войти. Проверьте запуск API и PostgreSQL.'
+            : 'Не удалось открыть демо-кабинет. Разрешите сайту сохранять данные в браузере и попробуйте снова.'}</p>}
         </Card>
       </div>
     </main>
