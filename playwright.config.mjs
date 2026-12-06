@@ -7,7 +7,7 @@ const apiUrl = 'http://localhost:4000/api';
 
 export default defineConfig({
   testDir: './tests/browser',
-  use: { baseURL: appUrl, trace: 'retain-on-failure' },
+  use: { baseURL: appUrl, actionTimeout: 10_000, trace: 'retain-on-failure' },
   webServer: [
     ...(database ? [{
       command: 'npm run start:prod -w talentmatch-api',

@@ -22,7 +22,7 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
       <label className="relative inline-flex items-center">
         <input
           type="checkbox"
-          className="peer sr-only"
+          className="peer absolute inset-0 z-10 m-0 h-full w-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
           checked={checked}
           onChange={handleChange}
           disabled={disabled}
@@ -34,9 +34,9 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
           className={cn(
             "h-4 w-4 shrink-0 rounded-sm border-2 border-primary",
             "flex items-center justify-center",
-            "cursor-pointer transition-transform hover:scale-110 active:scale-95",
+            "pointer-events-none transition-transform peer-hover:scale-110 peer-active:scale-95",
             "peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2",
-            "peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
+            "peer-disabled:opacity-50",
             checked && "bg-primary text-primary-foreground",
             className
           )}

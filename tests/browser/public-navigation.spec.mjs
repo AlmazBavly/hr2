@@ -58,6 +58,6 @@ test('switches sign-in roles and keeps an API rejection next to the form', async
   await page.getByLabel('Email', { exact: true }).fill('employer@example.com');
   await page.getByLabel('Пароль', { exact: true }).fill('WrongPassword42');
   await page.getByRole('button', { name: 'Войти', exact: true }).click();
-  await expect(page.getByRole('alert')).toHaveText('Неверный email или пароль');
+  await expect(page.locator('form').getByRole('alert')).toHaveText('Неверный email или пароль');
   await expect(page).toHaveURL('/auth/employer/login');
 });

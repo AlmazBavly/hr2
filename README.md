@@ -168,7 +168,7 @@ npm run dev:all
 npm run verify
 ```
 
-Если среда ограничивает открытие локального порта для рабочего процесса Turbopack, фронтенд можно собрать командой `npm exec -w hr-app -- next build --webpack`.
+Команды `npm run build:app` и `npm run verify` собирают фронтенд с Turbopack, стандартным сборщиком Next.js 16.
 
 ### Сквозной тест найма
 

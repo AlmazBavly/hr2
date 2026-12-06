@@ -107,7 +107,8 @@ test('both roles complete the assessment and invitation through the interface', 
       await employerPage.getByRole('button', { name: 'Отправить вопросы кандидату', exact: true }).click();
       await expect(employerPage.getByRole('button', { name: 'Отозвать вопросы', exact: true })).toBeVisible();
 
-      await candidatePage.reload();
+      await candidatePage.getByRole('link', { name: 'Главная', exact: true }).click();
+      await expect(candidatePage).toHaveURL('/candidate/dashboard');
       await candidatePage.getByRole('button', { name: 'Заполнить', exact: true }).click();
       const answer = candidatePage.getByRole('checkbox', { name: skill });
       await answer.focus();
