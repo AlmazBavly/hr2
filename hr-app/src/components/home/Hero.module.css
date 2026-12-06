@@ -1,0 +1,55 @@
+.hero {
+  background: var(--landing-cream);
+  padding-block: var(--landing-hero-outer-padding, revert-layer);
+}
+
+.preview {
+  overflow: hidden;
+  border: 1px solid var(--landing-line);
+  border-radius: 1rem;
+  background: var(--landing-paper);
+}
+
+.result {
+  background: var(--landing-result-bg, var(--landing-deep-green));
+  color: var(--landing-result-ink, var(--landing-paper));
+}
+
+.resultLabel {
+  color: var(--landing-result-label, var(--talentmatch-lilac));
+}
+
+.content {
+  min-block-size: var(--landing-hero-height, auto);
+}
+
+.title {
+  font-family: var(--landing-title-font, inherit);
+  font-weight: var(--landing-title-weight, 600);
+}
+
+.meter {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.segment {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: color-mix(in srgb, currentColor 24%, transparent);
+}
+
+.segment > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--landing-green);
+}
+
+.result .segment > span {
+  background: var(--landing-score-ink, var(--landing-mint));
+}

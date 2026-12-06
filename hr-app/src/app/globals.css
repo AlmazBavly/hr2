@@ -1,0 +1,455 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@config "../../tailwind.config.ts";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Добавляем утилиты для градиентов */
+.bg-gradient-hero {
+  background: linear-gradient(135deg, hsl(217 85% 40%) 0%, hsl(217 85% 55%) 50%, hsl(14 90% 58%) 100%);
+  background-size: 200% 200%;
+  animation: gradient-shift 20s ease-in-out infinite;
+}
+
+.bg-gradient-primary {
+  background: linear-gradient(135deg, hsl(217 85% 40%) 0%, hsl(217 85% 50%) 100%);
+}
+
+.bg-gradient-accent {
+  background: linear-gradient(135deg, hsl(14 90% 58%) 0%, hsl(14 90% 68%) 100%);
+}
+
+.dark .bg-gradient-hero {
+  background: linear-gradient(135deg, hsl(217 85% 50%) 0%, hsl(217 85% 65%) 50%, hsl(14 90% 58%) 100%);
+  background-size: 200% 200%;
+  animation: gradient-shift 20s ease-in-out infinite;
+}
+
+.dark .bg-gradient-primary {
+  background: linear-gradient(135deg, hsl(217 85% 50%) 0%, hsl(217 85% 60%) 100%);
+}
+
+/* Стилизация текста с градиентом */
+.text-gradient {
+  background: linear-gradient(135deg, hsl(217 85% 40%) 0%, hsl(14 90% 58%) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  background-size: 200% 200%;
+  animation: gradient-shift 6s ease infinite;
+}
+
+/* Анимация для градиентов - оптимизирована согласно рекомендациям */
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Fade-in анимация для переходов между страницами */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.page-transition {
+  animation: fade-in 200ms ease-in;
+}
+
+/* Shimmer effect для skeleton loaders */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Эффекты при наведении */
+.hover-lift {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+              box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Touch targets для мобильных устройств (минимум 44x44px согласно рекомендациям) */
+@media (max-width: 640px) {
+  button:not([data-touch-ignore]),
+  a[role="button"]:not([data-touch-ignore]),
+  input[type="button"]:not([data-touch-ignore]),
+  input[type="submit"]:not([data-touch-ignore]),
+  [role="button"]:not([data-touch-ignore]) {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@layer base {
+  :root {
+    --tm-paper: 40 100% 98.8235%;
+    --tm-cream: 37.8947 65.5172% 94.3137%;
+    --tm-ink: 33.3333 14.7541% 11.9608%;
+    --tm-muted-ink: 33.3333 12.6761% 27.8431%;
+    --tm-green: 165.7143 46.6667% 26.4706%;
+    --tm-deep-green: 165.6522 41.8182% 21.5686%;
+    --tm-mint: 144 31.25% 93.7255%;
+    --tm-amber: 35.2672 84.5161% 69.6078%;
+    --tm-amber-hover: 34.2857 82.7957% 63.5294%;
+    --tm-warm-hover: 31.0345 67.4419% 91.5686%;
+    --tm-line: 35 35.2941% 86.6667%;
+    --tm-outline: 35 12.3711% 61.9608%;
+    --talentmatch-lilac: rgb(219, 173, 235);
+    --background: 0 0% 100%;
+    --foreground: 216 28% 16%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 216 28% 16%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 216 28% 16%;
+
+    /* Primary: Professional Deep Blue - Оптимизирован согласно рекомендациям */
+    --primary: 217 85% 40%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 217 85% 50%;
+    --primary-dark: 217 85% 30%;
+    /* НОВЫЕ ГРАДАЦИИ PRIMARY */
+    --primary-50: 217 91% 95%; 
+    --primary-100: 217 91% 90%;
+    --primary-200: 217 91% 80%;
+
+    /* Accent: Coral/Orange for CTAs */
+    --accent: 14 90% 58%;
+    --accent-foreground: 0 0% 100%;
+    --accent-light: 14 90% 68%;
+    --accent-dark: 14 90% 48%;
+    /* НОВЫЕ ГРАДАЦИИ ACCENT */
+    --accent-50: 14 90% 95%;
+    --accent-100: 14 90% 90%;
+    --accent-200: 14 90% 80%;
+
+    --secondary: 210 30% 96%;
+    --secondary-foreground: 216 28% 16%;
+    --muted: 210 30% 94%;
+    --muted-foreground: 216 20% 55%;
+    
+    /* Score colors для визуализации оценок (1-4) */
+    --score-low: 0 0% 60%; /* Серый для 1.0-1.9 */
+    --score-warning: 40 100% 50%; /* Желтый для 2.0-2.9 */
+    --score-good: 142 76% 50%; /* Светло-зеленый для 3.0-3.4 */
+    --score-excellent: 142 76% 36%; /* Ярко-зеленый для 3.5-4.0 */
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* НОВЫЕ STATUS COLORS */
+    --info: 200 85% 50%;
+    --success: 142 76% 36%;
+    --warning: 40 90% 60%;
+
+    --border: 214 24% 88%;
+    --input: 214 24% 88%;
+    --ring: 217 85% 40%;
+
+    --radius: 0.75rem;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(217 85% 40%) 0%, hsl(217 85% 50%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(14 90% 58%) 0%, hsl(14 90% 68%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(217 85% 40%) 0%, hsl(217 85% 55%) 50%, hsl(14 90% 58%) 100%);
+    
+    /* Shadows - обновлены с новым primary цветом */
+    --shadow-sm: 0 1px 2px 0 hsl(217 85% 40% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(217 85% 40% / 0.1), 0 2px 4px -1px hsl(217 85% 40% / 0.06);
+    --shadow-lg: 0 10px 15px -3px hsl(217 85% 40% / 0.1), 0 4px 6px -2px hsl(217 85% 40% / 0.05);
+    --shadow-xl: 0 20px 25px -5px hsl(217 85% 40% / 0.15), 0 10px 10px -5px hsl(217 85% 40% / 0.04);
+
+    /* Transitions */
+    --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 216 28% 16%;
+    --sidebar-primary: 217 85% 40%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 30% 96%;
+    --sidebar-accent-foreground: 216 28% 16%;
+    --sidebar-border: 214 24% 88%;
+    --sidebar-ring: 217 85% 40%;
+  }
+
+  .dark {
+    --background: 216 28% 8%;
+    --foreground: 210 30% 96%;
+
+    --card: 216 28% 10%;
+    --card-foreground: 210 30% 96%;
+
+    --popover: 216 28% 10%;
+    --popover-foreground: 210 30% 96%;
+    --primary: 217 91% 55%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 217 91% 65%;
+    --primary-dark: 217 91% 45%;
+    /* НОВЫЕ ГРАДАЦИИ PRIMARY */
+    --primary-50: 217 91% 15%;
+    --primary-100: 217 91% 25%;
+    --primary-200: 217 91% 35%;
+
+    --accent: 14 90% 58%;
+    --accent-foreground: 0 0% 100%;
+    --accent-light: 14 90% 68%;
+    --accent-dark: 14 90% 48%;
+    /* НОВЫЕ ГРАДАЦИИ ACCENT */
+    --accent-50: 14 90% 15%;
+    --accent-100: 14 90% 25%;
+    --accent-200: 14 90% 35%;
+
+    --secondary: 216 28% 15%;
+    --secondary-foreground: 210 30% 96%;
+    --muted: 216 28% 15%;
+    --muted-foreground: 210 15% 65%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* НОВЫЕ STATUS COLORS */
+    --info: 200 85% 60%;
+    --success: 142 76% 50%;
+    --warning: 40 90% 70%;
+
+    --border: 216 28% 20%;
+    --input: 216 28% 20%;
+    --ring: 217 85% 55%;
+    
+    /* Score colors для темной темы */
+    --score-low: 0 0% 50%;
+    --score-warning: 40 100% 60%;
+    --score-good: 142 76% 60%;
+    --score-excellent: 142 76% 50%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(217 85% 50%) 0%, hsl(217 85% 60%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(14 90% 58%) 0%, hsl(14 90% 68%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(217 85% 50%) 0%, hsl(217 85% 65%) 50%, hsl(14 90% 58%) 100%);
+    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.15);
+    --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.2), 0 2px 4px -1px hsl(0 0% 0% / 0.12);
+    --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.25), 0 4px 6px -2px hsl(0 0% 0% / 0.15);
+    --shadow-xl: 0 20px 25px -5px hsl(0 0% 0% / 0.3), 0 10px 10px -5px hsl(0 0% 0% / 0.2);
+    --sidebar-background: 216 28% 10%;
+    --sidebar-foreground: 210 30% 96%;
+    --sidebar-primary: 217 85% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 216 28% 15%;
+    --sidebar-accent-foreground: 210 30% 96%;
+    --sidebar-border: 216 28% 20%;
+    --sidebar-ring: 217 85% 55%;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'Inter', sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  
+  /* Улучшенная типографика */
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 500;
+    letter-spacing: -0.025em;
+  }
+
+  h1 {
+    font-size: 2rem; /* 32px mobile */
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+  }
+  @media (min-width: 768px) {
+    h1 {
+      font-size: 3rem; /* 48px desktop */
+      line-height: 1.2;
+    }
+  }
+  @media (min-width: 1024px) {
+    h1 {
+      font-size: 3.75rem;
+      line-height: 1.2;
+    }
+  }
+
+  h2 {
+    font-size: 1.5rem; /* 24px mobile */
+    line-height: 1.2;
+  }
+  @media (min-width: 768px) {
+    h2 {
+      font-size: 2.25rem; /* 36px desktop */
+      line-height: 1.2;
+    }
+  }
+
+  h3 {
+    font-size: 1.25rem; /* 20px mobile */
+    line-height: 1.2;
+  }
+  @media (min-width: 768px) {
+    h3 {
+      font-size: 1.75rem; /* 28px desktop */
+      line-height: 1.2;
+    }
+  }
+
+  h4 {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+  }
+  @media (min-width: 768px) {
+    h4 {
+      font-size: 1.5rem;
+      line-height: 2rem;
+    }
+  }
+
+  h5 {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+  }
+  @media (min-width: 768px) {
+    h5 {
+      font-size: 1.25rem;
+      line-height: 1.75rem;
+    }
+  }
+
+  h6 {
+    font-size: 1rem;
+    line-height: 1.5rem;
+    font-weight: 600;
+  }
+  @media (min-width: 768px) {
+    h6 {
+      font-size: 1.125rem;
+      line-height: 1.75rem;
+    }
+  }
+
+  p {
+    line-height: 1.6;
+    max-width: 65ch; /* 65-75 символов для оптимальной читаемости */
+  }
+  
+  /* Длинные тексты (описания вакансий, резюме) */
+  .text-long {
+    line-height: 1.8;
+    max-width: 75ch;
+  }
+  
+  /* Улучшенная читаемость */
+  body {
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Стандартизация spacing (8px сетка) */
+  .spacing-standard {
+    --spacing-xs: 0.5rem; /* 8px */
+    --spacing-sm: 1rem;   /* 16px */
+    --spacing-md: 1.5rem; /* 24px */
+    --spacing-lg: 2rem;   /* 32px */
+    --spacing-xl: 3rem;   /* 48px */
+  }
+  
+  /* Карточки: стандартный padding */
+  [data-slot="card"] {
+    padding: 1.5rem; /* 24px - стандарт для всех карточек */
+  }
+  
+  /* Секции: стандартный вертикальный padding */
+  section {
+    padding-top: 2.5rem; /* 40px */
+    padding-bottom: 2.5rem; /* 40px */
+  }
+  
+  @media (min-width: 768px) {
+    section {
+      padding-top: 3rem; /* 48px */
+      padding-bottom: 3rem; /* 48px */
+    }
+  }
+  
+  /* Компоненты: стандартный gap */
+  .component-gap {
+    gap: 1rem; /* 16px */
+  }
+
+  /* Стили для ссылок */
+  a:not([class]) {
+    color: hsl(var(--primary));
+    text-underline-offset: 4px;
+    transition-property: color;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+  }
+  a:not([class]):hover {
+    color: hsl(var(--primary-dark));
+  }
+}
+
+/* Базовые стили для карточек */
+.card {
+  padding: 2em;
+}
+
+/* Стили для логотипов */
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+/* Анимация вращения логотипа */
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+/* Стили для документации */
+.read-the-docs {
+  color: #888;
+}

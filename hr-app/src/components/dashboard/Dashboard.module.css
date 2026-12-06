@@ -1,0 +1,286 @@
+/* Keep menus and dialogs rendered through portals in the cabinet palette. */
+.theme,
+:global(body):has(.theme) {
+  --background: var(--tm-cream);
+  --foreground: var(--tm-ink);
+  --card: var(--tm-paper);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: var(--tm-green);
+  --primary-foreground: var(--tm-paper);
+  --primary-light: 164 42% 35%;
+  --primary-dark: var(--tm-deep-green);
+  --primary-50: var(--tm-mint);
+  --primary-100: 155 26% 89%;
+  --primary-200: 156 24% 82%;
+  --secondary: 35 47% 91%;
+  --secondary-foreground: var(--foreground);
+  --muted: var(--tm-cream);
+  --muted-foreground: var(--tm-muted-ink);
+  --accent: var(--tm-warm-hover);
+  --accent-foreground: var(--foreground);
+  --border: 34 17% 78%;
+  --panel-border: 34 12% 47%;
+  --detail-surface: #f8f1fa;
+  --detail-border: #bcabc4;
+  --selection-surface: #eddbf3;
+  --selection-ink: #493253;
+  --input: var(--tm-outline);
+  --ring: var(--primary);
+
+  --sidebar-background: var(--tm-deep-green);
+  --sidebar-foreground: var(--tm-paper);
+  --sidebar-primary: var(--tm-amber);
+  --sidebar-primary-foreground: var(--foreground);
+  --sidebar-accent: 164 38% 29%;
+  --sidebar-accent-foreground: var(--tm-paper);
+  --sidebar-border: 163 24% 37%;
+}
+
+.brand {
+  color: var(--talentmatch-lilac);
+}
+
+.navigation :is(a, button):focus-visible {
+  outline: 2px solid var(--talentmatch-lilac);
+  outline-offset: 2px;
+}
+
+.drawer > button[data-state='open'] {
+  background: hsl(var(--sidebar-background));
+  --ring: var(--sidebar-foreground);
+  --background: var(--sidebar-background);
+}
+
+.panel,
+.shortcut {
+  background-color: hsl(var(--card));
+  border: 1px solid hsl(var(--panel-border));
+  border-radius: 0.75rem;
+}
+
+.theme [data-slot='card'] {
+  border-radius: 0.875rem;
+}
+
+.theme [data-slot='card'] [data-slot='card'] {
+  --card: var(--tm-mint);
+}
+
+.theme [data-slot='card-header']:has(+ [data-slot='card-content']) {
+  margin-bottom: 1rem;
+  padding: 0 0 0.875rem;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.detailRow {
+  border: 1px solid var(--detail-border, #bcabc4);
+  border-radius: 0.625rem;
+  background: var(--detail-surface, #f8f1fa);
+}
+
+.theme [data-slot='tabs'] {
+  gap: 1rem;
+}
+
+.theme [data-slot='tabs-list'] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0.375rem;
+  width: fit-content;
+  max-width: 100%;
+  height: auto;
+  padding: 0.375rem;
+  border: 1px solid hsl(var(--panel-border));
+  background: hsl(var(--card));
+}
+
+.theme [data-slot='tabs-trigger'] {
+  flex: 1 0 auto;
+  min-height: 2.75rem;
+  height: auto;
+  padding-inline: 0.75rem;
+  border-color: hsl(var(--border));
+  background: hsl(var(--muted));
+  color: hsl(var(--foreground));
+}
+
+.theme [data-slot='tabs-trigger'][data-state='inactive']:hover {
+  background: hsl(var(--primary-50));
+  border-color: hsl(var(--primary-light));
+}
+
+.theme [data-slot='tabs-trigger'][data-state='active'] {
+  background: hsl(var(--primary));
+  border-color: hsl(var(--primary));
+  color: hsl(var(--tm-paper));
+  box-shadow: none;
+}
+
+.theme [data-slot='tabs-trigger']:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+.shortcut:hover {
+  background-color: hsl(var(--primary-50));
+  border-color: hsl(var(--primary-light));
+}
+
+.welcome {
+  background: linear-gradient(110deg, hsl(var(--tm-paper)), hsl(var(--tm-warm-hover)));
+  border: 1px solid hsl(var(--panel-border));
+  border-radius: 1rem;
+  padding: clamp(1.125rem, 3vw, 2rem);
+}
+
+.create {
+  background: hsl(var(--sidebar-primary));
+  color: hsl(var(--foreground));
+}
+
+.create:hover {
+  background: hsl(var(--tm-amber-hover));
+}
+
+.pageHeader {
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid hsl(var(--panel-border));
+  border-radius: 0.875rem;
+  background: hsl(var(--card));
+}
+
+.pageHeader h1 {
+  color: hsl(var(--primary-dark));
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.pageHeader > * {
+  min-width: 0;
+}
+
+.toolbar,
+.emptyState {
+  border: 1px solid hsl(var(--panel-border));
+  border-radius: 0.75rem;
+  background: hsl(var(--card));
+}
+
+.toolbar {
+  padding: 0.875rem;
+}
+
+.emptyState {
+  padding: 1.5rem;
+}
+
+.listRow {
+  border: 1px solid hsl(var(--panel-border));
+  border-radius: 0.625rem;
+  background: hsl(var(--primary-50));
+}
+
+.listRow:hover {
+  border-color: hsl(var(--primary));
+}
+
+/* The same controls appear inside the workspace and in portaled forms. */
+:global(body):has(.theme) :is(.theme, [data-slot='dialog-content'], [data-slot='alert-dialog-content'])
+  :is([data-slot='input'], [data-slot='textarea'], [data-slot='select-trigger']):not([aria-invalid='true']) {
+  background-color: hsl(var(--card));
+}
+
+:global(body):has(.theme) :is(.theme, [data-slot='dialog-content'], [data-slot='alert-dialog-content'])
+  :is([data-slot='input'], [data-slot='textarea'], [data-slot='select-trigger']):focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+.theme [data-slot='button'][aria-pressed='true']:not(:disabled) {
+  border: 1px solid var(--selection-ink);
+  background: var(--selection-surface);
+  color: var(--selection-ink);
+}
+
+.theme [data-slot='button'][aria-pressed='true']:not(:disabled):hover {
+  background: var(--talentmatch-lilac);
+}
+
+.theme [data-slot='button']:disabled,
+.theme [data-slot='tabs-trigger']:disabled {
+  opacity: 0.6;
+}
+
+:global(body):has(.theme) :is([data-slot='dialog-overlay'], [data-slot='alert-dialog-overlay']) {
+  background-color: rgb(29 39 35 / 62%);
+}
+
+:global(body):has(.theme) :is([data-slot='dialog-content'], [data-slot='alert-dialog-content']) {
+  width: min(calc(100% - 2rem), 32rem);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  border-color: hsl(var(--panel-border));
+  border-radius: 0.875rem;
+  background: hsl(var(--card));
+  padding: clamp(1rem, 4vw, 1.5rem);
+}
+
+:global(body):has(.theme) :is([data-slot='dropdown-menu-content'], [data-slot='select-content']) {
+  border-color: hsl(var(--panel-border));
+  border-radius: 0.625rem;
+}
+
+:global(body):has(.theme) :is([data-slot='dropdown-menu-item'], [data-slot='select-item'])[data-highlighted]:not([data-variant='destructive']) {
+  background: var(--selection-surface);
+  color: var(--selection-ink);
+}
+
+:global(body):has(.theme) [data-slot='toast'] {
+  border-radius: 0.75rem;
+}
+
+:global(body):has(.theme) [data-slot='toast'][data-variant='default'] {
+  border-color: hsl(var(--panel-border));
+  background: hsl(var(--card));
+}
+
+.theme .recordCard {
+  background-color: hsl(var(--tm-paper));
+  border-color: hsl(var(--panel-border));
+  box-shadow: 0 2px 5px rgb(43 33 25 / 10%);
+}
+
+.theme .recordCard:focus-within {
+  border-color: hsl(var(--primary));
+}
+
+.theme .listFrame {
+  background-color: hsl(var(--tm-warm-hover));
+  box-shadow: none;
+}
+
+.listFrame .listRow {
+  background-color: hsl(var(--tm-paper));
+}
+
+/* Primary and outline actions use the landing palette inside both cabinets. */
+:global(body):has(.theme) :is(.theme, [data-slot='dialog-content'], [data-slot='alert-dialog-content'])
+  [data-slot='button'][data-variant='default'] {
+  --primary: var(--tm-amber);
+  --primary-foreground: var(--tm-ink);
+}
+
+:global(body):has(.theme) :is(.theme, [data-slot='dialog-content'], [data-slot='alert-dialog-content'])
+  [data-slot='button'][data-variant='default']:hover {
+  --primary: var(--tm-amber-hover);
+}
+
+:global(body):has(.theme) :is(.theme, [data-slot='dialog-content'], [data-slot='alert-dialog-content'])
+  [data-slot='button'][data-variant='outline'] {
+  --background: var(--tm-paper);
+}
