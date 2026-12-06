@@ -1,22 +1,61 @@
 .hero {
-  background: var(--landing-cream);
+  --landing-hero-image: url('/talentmatch-hero.webp');
+  color: #f5f9ff;
+  background-color: #0b1c34;
+  background-image:
+    linear-gradient(90deg, #0b1c34 0%, rgb(11 28 52 / 88%) 39%, rgb(11 28 52 / 16%) 100%),
+    var(--landing-hero-image, radial-gradient(ellipse at 86% 22%, #426baf, #142945 63%));
+  background-position: center, center right;
+  background-size: cover;
   padding-block: var(--landing-hero-outer-padding, revert-layer);
+}
+
+.intro {
+  color: #d3e2f4;
+}
+
+.hero .primary {
+  background: #d1f4e3;
+  color: #102e2a;
+}
+
+.hero .primary:hover {
+  background: #edfdf4;
+  color: #102e2a;
+}
+
+.hero .secondary {
+  border-color: #91a8c6;
+  background: #152b47;
+  color: #f5f9ff;
+}
+
+.hero .secondary:hover {
+  background: #284564;
+  color: #fff;
+}
+
+.hero :is(.primary, .secondary):focus-visible {
+  outline: 2px solid #d1f4e3;
+  outline-offset: 3px;
 }
 
 .preview {
   overflow: hidden;
-  border: 1px solid var(--landing-line);
-  border-radius: 1rem;
+  border: 1px solid #afc8e3;
+  border-radius: 1.25rem;
   background: var(--landing-paper);
+  color: var(--landing-ink);
+  box-shadow: 0 24px 70px rgb(3 14 29 / 42%);
 }
 
 .result {
-  background: var(--landing-result-bg, var(--landing-deep-green));
+  background: linear-gradient(120deg, #142b48, #24466a);
   color: var(--landing-result-ink, var(--landing-paper));
 }
 
 .resultLabel {
-  color: var(--landing-result-label, var(--talentmatch-lilac));
+  color: #c1e8db;
 }
 
 .content {
@@ -52,4 +91,12 @@
 
 .result .segment > span {
   background: var(--landing-score-ink, var(--landing-mint));
+}
+
+@media (max-width: 63.99rem) {
+  .hero {
+    background-image:
+      linear-gradient(150deg, #0b1c34 5%, rgb(11 28 52 / 79%) 56%, rgb(11 28 52 / 24%)),
+      var(--landing-hero-image, radial-gradient(ellipse at 86% 22%, #426baf, #142945 63%));
+  }
 }

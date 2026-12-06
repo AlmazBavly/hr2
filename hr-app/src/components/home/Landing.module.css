@@ -1,12 +1,12 @@
 .landing {
-  --landing-paper: #fffdf9;
-  --landing-cream: #f8f3ec;
-  --landing-band: #e8ddd0;
-  --landing-line: #c9bbab;
-  --landing-ink: #211b16;
-  --landing-muted: #65564b;
+  --landing-paper: #f9fbfe;
+  --landing-cream: #f1f5fa;
+  --landing-band: #e8eff7;
+  --landing-line: #c4d2e1;
+  --landing-ink: #152a41;
+  --landing-muted: #4a6078;
   --landing-green: #185548;
-  --landing-deep-green: #204e43;
+  --landing-deep-green: #112840;
   --landing-mint: hsl(var(--tm-mint));
   background: var(--landing-paper);
   color: var(--landing-ink);

@@ -34,14 +34,14 @@ export function Hero() {
           <h1 id="landing-title" className={`${styles.title} max-w-xl text-balance text-4xl leading-[1.08] font-semibold tracking-[-0.035em] sm:text-5xl xl:text-6xl`}>
             Подбор сотрудников по требованиям вакансии
           </h1>
-          <p className={`${landing.muted} mt-5 max-w-md text-base leading-relaxed sm:text-lg`}>
+          <p className={`${styles.intro} mt-5 max-w-md text-base leading-relaxed sm:text-lg`}>
             TalentMatch сравнивает резюме с требованиями, показывает совпадения по критериям и помогает перейти к собеседованию.
           </p>
           <div className="mt-6 grid gap-3 sm:flex sm:flex-wrap">
-            <Button asChild size="lg" className={landing.primary}>
+            <Button asChild size="lg" className={`${landing.primary} ${styles.primary}`}>
               <Link href="/employer/dashboard">Начать подбор сотрудников <ArrowRight aria-hidden="true" /></Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className={landing.secondary}>
+            <Button asChild size="lg" variant="outline" className={`${landing.secondary} ${styles.secondary}`}>
               <Link href="/candidate/dashboard">Войти как кандидат</Link>
             </Button>
           </div>
